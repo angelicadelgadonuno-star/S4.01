@@ -11,7 +11,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(HealthController.class)
 class HealthControllerTest {
 
-        // Injectem MockMvc, que ens permet simular peticions HTTP
         @Autowired
         private MockMvc mockMvc;
 
