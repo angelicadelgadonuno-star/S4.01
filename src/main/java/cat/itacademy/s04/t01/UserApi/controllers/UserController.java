@@ -1,12 +1,16 @@
 package cat.itacademy.s04.t01.UserApi.controllers;
 
+import cat.itacademy.s04.t01.UserApi.models.CreateUserRequest;
 import cat.itacademy.s04.t01.UserApi.models.User;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/users")
@@ -17,5 +21,12 @@ public class UserController {
     @GetMapping
     public List<User> getUsers() {
         return users;
+    }
+
+    @PostMapping
+    public User createUser(@RequestBody CreateUserRequest request) {
+        User newUser = new User(UUID.randomUUID(), request.name(), request.email());
+        users.add(newUser);
+        return newUser;
     }
 }
