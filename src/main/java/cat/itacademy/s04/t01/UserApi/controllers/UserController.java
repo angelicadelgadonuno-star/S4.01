@@ -3,6 +3,7 @@ package cat.itacademy.s04.t01.UserApi.controllers;
 import cat.itacademy.s04.t01.UserApi.models.CreateUserRequest;
 import cat.itacademy.s04.t01.UserApi.models.User;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -28,5 +29,13 @@ public class UserController {
         User newUser = new User(UUID.randomUUID(), request.name(), request.email());
         users.add(newUser);
         return newUser;
+    }
+
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable UUID id) {
+        return users.stream()
+                .filter(user -> user.id().equals(id))
+                .findFirst()
+                .orElseThrow(() -> new UserNotFoundException(id.toString()));
     }
 }
