@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.ArrayList;
@@ -20,8 +21,14 @@ public class UserController {
     private final List<User> users = new ArrayList<>();
 
     @GetMapping
-    public List<User> getUsers() {
-        return users;
+    public List<User> getUsers(@RequestParam(required = false) String name) {
+        if (name == null || name.isBlank()) {
+            return users;
+        }
+        String lower = name.toLowerCase();
+        return users.stream()
+                .filter(users -> users.name().toLowerCase().contains(lower))
+                .toList();
     }
 
     @PostMapping
